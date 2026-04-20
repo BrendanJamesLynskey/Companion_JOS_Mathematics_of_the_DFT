@@ -11,8 +11,9 @@ geometric signal theory, the DFT derivation, the Fourier theorems, and the FFT.
 
 ## What's Inside
 
-Eleven chapters walk through the mathematics of the DFT as Smith presents it,
-with real-time interactive visualisations and browser audio playback throughout.
+Fourteen chapters (the original eleven plus three new interleaved sections)
+walk through the mathematics of the DFT as Smith presents it, with real-time
+interactive visualisations and browser audio playback throughout.
 
 ### 1 &middot; Prologue &mdash; Why This Book
 Short orientation; the JOS convention ($e^{-j 2\pi k n / N}$ for the forward
@@ -20,9 +21,12 @@ transform, $1/N$ on the inverse) used consistently throughout; and a direct
 pointer to the live MDFT text at CCRMA.
 
 ### 2 &middot; Complex Numbers &mdash; The Plane Beneath the DFT
-Historical timeline from Bombelli (1572) through Wessel, Argand, and Gauss.
+Extended historical timeline from Cardano (1545) and Bombelli (1572) through
+Euler, Wessel, Argand, Gauss, and Hamilton's ordered-pair formalism, to
+Kennelly and Steinmetz bringing phasors to electrical engineering.
 Click-to-drop complex plane with live overlays of $\bar{z}$, $1/z$, $z^2$ and
-the unit circle. $|z|$ and $\arg z$ read out numerically as you drag.
+the unit circle. $|z|$ and $\arg z$ read out numerically as you drag. Two new
+sidebars cover the $j$-vs-$i$ engineering convention and Cardano's cubic.
 
 ### 3 &middot; Euler's Identity &mdash; Three Routes to $e^{j\theta}$
 Series, ODE, and geometric proofs. Interactive $\theta$-sweep tracing the
@@ -37,13 +41,19 @@ corner, +6 dB doubling, +96 dB of a 16-bit CD).
 ### 5 &middot; Sinusoids and Phasors
 The counter-rotating-phasor picture of a real cosine. Four synchronised panels
 showing Re, Im, $|\cdot|$, and $\arg$ of $A e^{j(2\pi f t + \phi)}$; audio
-playback of the corresponding 440 Hz real cosine.
+playback of the corresponding 440 Hz real cosine. A dedicated box derives the
+Hermitian conjugate symmetry $X(N-k) = \overline{X(k)}$ of real-signal DFTs
+and explains why only $N/2+1$ bins are independent; an expandable sidebar
+covers the physical interpretation of "negative frequency".
 
 ### 6 &middot; Geometric Signal Theory
 Signals as vectors in $\mathbb{C}^N$, the inner product and its geometric
 meaning. Three-panel projection explorer: scrub the bin index $k$ and watch
 a running inner product $\sum x(n) \overline{s_k(n)}$ spiral out on the
-complex plane to its final value $X(k)$.
+complex plane to its final value $X(k)$. New: a "how JOS teaches this"
+margin note, a windowing-and-leakage section that forward-points to the
+STFT companion, and a sidebar on the DFT matrix as a Vandermonde matrix
+built from $N$th roots of unity.
 
 ### 7 &middot; Deriving the DFT
 Full derivation of the inverse DFT from orthogonality. A head-to-tail sum
@@ -55,20 +65,49 @@ for $N = 16$.
 Linearity, circular shift ($\leftrightarrow$ phase rotation), convolution
 $\leftrightarrow$ multiplication, and Parseval's energy identity. Click-to-demo
 widget cycles through each with a time-domain panel and matching dB-scale
-spectrum, with live energy readouts confirming Parseval.
+spectrum, with live energy readouts confirming Parseval. New: explicit
+three-line Parseval derivation via basis orthogonality, and an expandable
+proof of the convolution theorem showing the DFT basis vectors as
+eigenvectors of convolution.
+
+### 8b &middot; Fourier &mdash; The Long Road from Heat to Harmonics (new)
+Biographical timeline of Jean-Baptiste Joseph Fourier from his 1768 birth
+in Auxerre through Napoleon's Egyptian expedition, Lagrange's rejection of
+the 1807 memoir, the 1822 *Th&eacute;orie analytique de la chaleur*, and
+the subsequent century of convergence work by Dirichlet, Riemann, Cantor,
+Lebesgue, and Carleson.
+
+### 8c &middot; The Sampling Theorem (new)
+Nyquist (1928), Kotelnikov (1933), Shannon (1949); sinc interpolation and
+a one-line proof via Poisson summation; aliasing explained by the
+periodised spectrum picture; interactive aliasing demo that sweeps a tone
+past Nyquist and plays the true tone paired with the sampled-and-held
+alias; sidebar on sampling/periodicity duality.
 
 ### 9 &middot; The Fast Fourier Transform
-History from Gauss (1805), Runge (1903), Danielson &amp; Lanczos (1942),
-Cooley &amp; Tukey (1965), to Heideman&ndash;Johnson&ndash;Burrus (1984).
-Derivation of the decimation-in-time identity. Radix-2 butterfly diagram for
-$N = 8$ with twiddle-factor labels. $N^2$ vs $N \log N$ complexity plot with
-a speedup readout.
+Extended history from Gauss (1805), Runge (1903), Danielson &amp; Lanczos
+(1942), Cooley &amp; Tukey (1965), Good&ndash;Thomas (1958), Rader (1968),
+Bluestein (1970), Winograd (1976), Heideman&ndash;Johnson&ndash;Burrus (1984),
+through FFTW (1997) to the sparse FFT (2012). Derivation of the
+decimation-in-time identity. Radix-2 butterfly diagram for $N = 8$ with
+twiddle-factor labels. $N^2$ vs $N \log N$ complexity plot with a speedup
+readout. Three new sidebars: the Number-Theoretic Transform (integer FFT
+used in post-quantum crypto), the DFT in quantum mechanics (Shor's
+factoring algorithm), and real-input FFT tricks including the split-radix
+$(4N/3)\log_2 N$ bound.
 
 ### 10 &middot; Applications &mdash; The DFT on Real Audio
 Spectrum analyser of a synthesised C major chord with playable Web-Audio
 output and three timbre presets. Zero-padding vs true resolution A/B showing
 how extra FFT length interpolates but does not resolve. Circular vs linear
 convolution comparator with the time-aliased wrap-around visibly highlighted.
+
+### 10b &middot; DFT-Pair Explorer (new)
+Click-drag in either the time-domain or magnitude-spectrum pane and watch
+the other pane update live under the forward or inverse DFT. Eight preset
+signals (impulse, rectangle, sinusoid, two sinusoids, triangle, Gaussian,
+chirp, freehand) in $N\in\{64,128,256\}$. Sidebar lists the six canonical
+DFT pairs every practitioner memorises.
 
 ### 11 &middot; Legacy and Continuing Impact
 MDFT's pedagogical downstream, cross-links to every sibling repo (the four
@@ -110,6 +149,8 @@ bibliography.
 | Chord spectrum | Hann-windowed DFT of synthesised C-major | 3 timbre presets |
 | Zero-padding A/B | FFT of $L$-length signal into $\{1,4,16\}L$ bins | Shows interpolation only |
 | Circular vs linear conv | Direct convolution, both modes | Highlights aliased wrap-around |
+| Aliasing demo | Fold $f_0$ into baseband, sinc reconstruct | Audible true-vs-alias A/B |
+| DFT-pair explorer | Live forward/inverse FFT as user paints | Preset + freehand; $N\in\{64,128,256\}$ |
 | Audio synthesis | Web Audio API buffer playback | All sounds generated algorithmically |
 
 ---

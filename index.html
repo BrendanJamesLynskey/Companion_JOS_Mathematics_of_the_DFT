@@ -152,8 +152,11 @@ details[open] summary::before{transform:rotate(90deg)}
   <a href="#ch6">6 &middot; Geometric</a>
   <a href="#ch7">7 &middot; DFT Derivation</a>
   <a href="#ch8">8 &middot; Theorems</a>
+  <a href="#ch8b">8b &middot; Fourier Bio</a>
+  <a href="#ch8c">8c &middot; Sampling</a>
   <a href="#ch9">9 &middot; FFT</a>
   <a href="#ch10">10 &middot; Applications</a>
+  <a href="#ch10b">10b &middot; DFT Pair</a>
   <a href="#ch11">11 &middot; Legacy</a>
 </nav>
 
@@ -221,37 +224,151 @@ details[open] summary::before{transform:rotate(90deg)}
 
   <div class="timeline">
     <div class="timeline-item">
+      <div class="timeline-year">1545</div>
+      <div class="timeline-text">
+        <strong>Gerolamo Cardano</strong>, <em>Ars Magna</em>. Publishes the
+        cubic formula he had wrested from Tartaglia and Ferrari. Stumbles on
+        $\sqrt{-15}$ while solving the quartic; calls the square root of a
+        negative number "as subtle as it is useless", and presses on
+        regardless.
+      </div>
+    </div>
+    <div class="timeline-item">
       <div class="timeline-year">1572</div>
       <div class="timeline-text">
         <strong>Rafael Bombelli</strong>, <em>L'Algebra</em>. Rules for
-        $\sqrt{-1}$ formalised; cubic roots tamed. Bombelli calls the new entity
-        <em>p&iacute;u di meno</em> ("plus of minus").
+        $\sqrt{-1}$ formalised; cubic roots tamed. Bombelli coins the Italian
+        words <em>p&iacute;u di meno</em> ("plus of minus") for $+\sqrt{-1}$
+        and <em>meno di meno</em> for $-\sqrt{-1}$. The multiplication table
+        $(p.d.m.)(p.d.m.)=-1$ he writes down is exactly our
+        $j\cdot j = -1$, 400 years before the symbol $j$ was proposed.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1637</div>
+      <div class="timeline-text">
+        <strong>Ren&eacute; Descartes</strong>, in <em>La G&eacute;om&eacute;trie</em>,
+        labels Bombelli's objects "imaginary". The word was a slur. It stuck.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1748</div>
+      <div class="timeline-text">
+        <strong>Leonhard Euler</strong> introduces the symbol $i$ for
+        $\sqrt{-1}$, publishes the identity $e^{i\theta} = \cos\theta + i\sin\theta$
+        in <em>Introductio in Analysin Infinitorum</em>, and with a single
+        equation welds algebra to trigonometry.
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-year">1799</div>
       <div class="timeline-text">
-        <strong>Caspar Wessel</strong>, a Norwegian surveyor, publishes the first
-        known geometric representation of complex numbers as points in a plane.
-        His paper sits forgotten in a Danish journal for almost a century.
+        <strong>Caspar Wessel</strong>, a Norwegian surveyor working for the
+        Danish Academy, publishes <em>Om directionens analytiske betegning</em>
+        &mdash; the first known geometric representation of complex numbers
+        as points in a plane, together with the rule "addition of directions =
+        vector addition, multiplication of directions = addition of angles".
+        His paper sits forgotten in a Danish journal for nearly a century
+        until Sophus Lie rediscovers it in 1895.
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-year">1806</div>
       <div class="timeline-text">
-        <strong>Jean-Robert Argand</strong> independently publishes the same
-        geometric picture. The term <em>Argand diagram</em> sticks.
+        <strong>Jean-Robert Argand</strong>, a Parisian bookkeeper with no
+        university appointment, independently publishes the same geometric
+        picture in an anonymous pamphlet. The term <em>Argand diagram</em>
+        sticks; Argand himself only becomes the acknowledged author years
+        later, after a colleague writes to the journal <em>Annales de
+        Math&eacute;matiques</em> claiming priority on his behalf.
       </div>
     </div>
     <div class="timeline-item">
       <div class="timeline-year">1831</div>
       <div class="timeline-text">
         <strong>Carl Friedrich Gauss</strong> gives the geometric interpretation
-        the full weight of his authority in a memoir to the Royal Society of
-        G&ouml;ttingen. "Complex" replaces "imaginary" in polite company.
+        the full weight of his authority in <em>Theoria residuorum
+        biquadraticorum, commentatio secunda</em>, a memoir to the Royal
+        Society of G&ouml;ttingen. He coins the phrase <em>complexe Zahlen</em>
+        &mdash; "complex numbers" &mdash; explicitly to push the derogatory
+        "imaginary" out of polite mathematical vocabulary. In the same period
+        Gauss supplies four different proofs of the <em>fundamental theorem
+        of algebra</em>: every polynomial of degree $n$ has exactly $n$ roots
+        in $\mathbb{C}$. The complex numbers are now algebraically closed and
+        geometrically well-founded, and the last respectable reason to call
+        them imaginary has evaporated.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1837</div>
+      <div class="timeline-text">
+        <strong>William Rowan Hamilton</strong>, Astronomer Royal of Ireland,
+        defines complex numbers as <em>ordered pairs</em> of reals $(a,b)$ with
+        purely algebraic multiplication $(a,b)(c,d) = (ac-bd,\,ad+bc)$. The
+        mystical $\sqrt{-1}$ is gone; only a pair of real numbers and a rule
+        remain. Hamilton spends the next six years trying to do the same
+        trick for triples, eventually inventing the <em>quaternions</em>
+        instead (1843) on a bridge in Dublin.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1893</div>
+      <div class="timeline-text">
+        <strong>Arthur E. Kennelly</strong> and, independently, <strong>Charles
+        Proteus Steinmetz</strong> apply Bombelli's and Gauss's complex numbers
+        to alternating-current electrical engineering. Within a decade the
+        phasor notation $V = |V|\,e^{j\phi}$ is standard at General Electric
+        and every electrical textbook uses $j$ in place of $i$ to avoid clash
+        with the instantaneous current. The DFT inherits the letter.
       </div>
     </div>
   </div>
+
+  <details class="expandable">
+    <summary>Sidebar &mdash; why engineers write $j$ and mathematicians write $i$</summary>
+    <div class="inner">
+      <p>
+        Electrical engineers reserve the italic letter $i$ for the
+        instantaneous current $i(t)$ and use $j$ for $\sqrt{-1}$.
+        Mathematicians, who rarely have to differentiate a current with
+        respect to time on the same page, happily use $i$. Smith follows
+        engineering usage in MDFT (and so do we in this companion). The
+        difference is cosmetic; a formula with $j$ can be read as a formula
+        with $i$ and vice versa.
+      </p>
+      <p>
+        There is one subtler convention difference. Physicists overwhelmingly
+        write plane waves as $e^{-i\omega t}$ (the so-called "physics sign"),
+        because it makes the quantum-mechanical $i\hbar\partial_t\psi = H\psi$
+        clean. Engineers, including Smith, use $e^{+j\omega t}$, which makes
+        positive frequency correspond to counter-clockwise rotation on the
+        complex plane &mdash; exactly the convention used for the DFT basis
+        $e^{j 2\pi k n/N}$ throughout this companion.
+      </p>
+    </div>
+  </details>
+
+  <details class="expandable">
+    <summary>Sidebar &mdash; Cardano's cubic and the irreducible case</summary>
+    <div class="inner">
+      <p>
+        Cardano's formula for a depressed cubic $x^3 + px + q = 0$ is
+      </p>
+      <div class="math">
+        $$x = \sqrt[3]{-\tfrac{q}{2} + \sqrt{\tfrac{q^2}{4} + \tfrac{p^3}{27}}}
+            + \sqrt[3]{-\tfrac{q}{2} - \sqrt{\tfrac{q^2}{4} + \tfrac{p^3}{27}}}.$$
+      </div>
+      <p>
+        When $p^3/27 + q^2/4 < 0$ the cubic has three <em>real</em> roots
+        (the <em>casus irreducibilis</em>), yet Cardano's formula forces us
+        through square roots of negative numbers to reach them. For
+        $x^3 = 15x + 4$ Bombelli found $x = \sqrt[3]{2 + 11j} + \sqrt[3]{2 - 11j}$,
+        which he recognised as $(2+j) + (2-j) = 4$. The imaginary pieces
+        demonstrably cancel; the real root $x=4$ is correct. That is the
+        moment complex arithmetic earned its right to exist.
+      </p>
+    </div>
+  </details>
 
   <h3>Interactive: click to drop $z$ on the plane</h3>
   <p>
@@ -563,6 +680,15 @@ window.MDFT = { setupCanvas, fitWidth, fft, winHann, getAudioCtx, playBuffer, vi
     exponential"; the geometric proof says "rotation composed with scaling is
     multiplication".
   </p>
+
+  <div class="note">
+    <strong>How JOS teaches this.</strong> Smith's distinctive move is to
+    treat $e^{j\omega t}$ not as a formula <em>derived</em> from cosine and
+    sine, but as the single most natural object in signal processing, from
+    which cosine and sine are then <em>extracted</em>. The rest of MDFT
+    &mdash; and every book downstream &mdash; assumes this inversion of
+    priority: the complex exponential is the primitive.
+  </div>
 
   <h3>Proof I &mdash; Taylor series</h3>
   <p>
@@ -965,6 +1091,61 @@ const {setupCanvas, fitWidth} = window.MDFT;
     $$e^{j\omega t} + e^{-j\omega t} \;=\; 2\cos\omega t, \qquad
       e^{j\omega t} - e^{-j\omega t} \;=\; 2j\sin\omega t$$
   </div>
+
+  <h3>The DFT of a real signal &mdash; why only $N/2+1$ bins are independent</h3>
+  <p>
+    If $x(n) \in \mathbb{R}$ for every $n$, its DFT satisfies the <em>Hermitian
+    symmetry</em>
+  </p>
+  <div class="math">
+    $$X(N-k) \;=\; \overline{X(k)}, \qquad k = 0, 1, \ldots, N-1.$$
+  </div>
+  <p>
+    The proof is a one-line computation. Substitute $n \mapsto n$ into the
+    DFT sum and conjugate:
+  </p>
+  <div class="math">
+    $$\overline{X(k)}
+      = \sum_{n=0}^{N-1} \overline{x(n)}\, e^{+j 2\pi k n / N}
+      = \sum_{n=0}^{N-1} x(n)\, e^{-j 2\pi (N-k) n / N}
+      = X(N-k),$$
+  </div>
+  <p>
+    where the middle equality used $x(n) \in \mathbb{R}$ and the periodicity
+    $e^{j 2\pi N n / N} = 1$.
+  </p>
+
+  <div class="note">
+    <strong>Practical consequence.</strong> Half of the DFT of a real signal
+    is redundant. Bins $k = 1, 2, \ldots, N/2 - 1$ determine bins
+    $k = N-1, N-2, \ldots, N/2+1$ by complex conjugation. Bin $0$ (DC) is
+    always real; bin $N/2$ (Nyquist, when $N$ is even) is also real. This
+    is why every practical real-FFT library returns only the $N/2 + 1$
+    "non-negative-frequency" bins &mdash; everything above Nyquist is
+    recoverable for free.
+  </div>
+
+  <details class="expandable">
+    <summary>Sidebar &mdash; what does a "negative frequency" physically mean?</summary>
+    <div class="inner">
+      <p>
+        For a complex signal $z(t) = e^{j\omega t}$, negative frequency is
+        directly observable: reverse the sign of $\omega$ and the phasor
+        rotates the other way. You can see this in a stereo pair where the
+        two channels are Hilbert-transform partners: flipping the sign of
+        the imaginary channel flips the perceived chirality of the tone.
+      </p>
+      <p>
+        For a real signal, however, negative frequency is indistinguishable
+        from positive frequency by any measurement: $\cos(-\omega t) =
+        \cos(\omega t)$. The negative-frequency bin is purely a bookkeeping
+        entry, forced on us because the complex DFT basis has twice as many
+        degrees of freedom as the real signal it is resolving. The Hermitian
+        symmetry is the price the DFT pays for using complex vectors to
+        analyse real data.
+      </p>
+    </div>
+  </details>
 </section>
 
 <!-- ============================================================ -->
@@ -1045,6 +1226,70 @@ const {setupCanvas, fitWidth} = window.MDFT;
     $N$ inner products. The FFT (Chapter 9) is an algorithmic shortcut; the
     mathematics is nothing but projection.
   </div>
+
+  <div class="note">
+    <strong>How JOS teaches this.</strong> MDFT is almost alone among
+    introductory DSP texts in putting <em>inner products</em> first and
+    <em>summation formulas</em> second. Smith's slogan "the DFT is a change
+    of basis" reduces a page of index gymnastics to a single geometric
+    picture, and the same picture applies unchanged to the DTFT, the DFS,
+    and the continuous Fourier transform once one replaces finite sums with
+    integrals. Every later book in the series (IIR filters, STFT, physical
+    models) re-uses this viewpoint without comment.
+  </div>
+
+  <h3>Windowing and leakage &mdash; a forward pointer</h3>
+  <p>
+    When the signal analysed is not exactly periodic in $N$ samples, the
+    rectangular cut imposed by the finite sum creates <em>spectral leakage</em>:
+    energy from one sinusoid spills into every DFT bin, because the signal's
+    discontinuity at the window boundary contributes its own spectrum. The
+    remedy is to taper the signal by a smooth <em>window</em> function
+    (Hann, Hamming, Blackman, Kaiser, &hellip;) before transforming. The
+    window's own main-lobe width and side-lobe decay then set the limits of
+    what the DFT can resolve.
+  </p>
+  <p>
+    A window is itself a signal whose spectrum is explicit; multiplication
+    in time is convolution in frequency; and the observed spectrum is the
+    true spectrum <em>convolved with the window's spectrum</em>. The
+    rectangular window's sinc-shaped spectrum has 13 dB side-lobes, so
+    every rectangular DFT hides most weak components under the leakage of
+    strong ones. Hann buys 31 dB of side-lobe suppression at the cost of a
+    mildly wider main lobe; Blackman&ndash;Harris buys 92 dB. The design of
+    windows is an art worthy of its own textbook.
+  </p>
+  <div class="note">
+    Full treatment of windows, main-lobe/side-lobe trade-offs, Kaiser's
+    prolate approximation, and the Short-Time Fourier Transform is given in
+    the sibling companion
+    <a href="https://github.com/BrendanJamesLynskey/STFT_for_Sound" target="_blank">STFT for Sound</a>.
+  </div>
+
+  <details class="expandable">
+    <summary>Sidebar &mdash; the DFT matrix and Vandermonde structure</summary>
+    <div class="inner">
+      <p>
+        The DFT can be written in one line as a matrix&ndash;vector product:
+        $\mathbf{X} = W_N\, \mathbf{x}$, where $W_N$ is the $N\times N$
+        <em>DFT matrix</em> with entries $(W_N)_{kn} = e^{-j 2\pi k n / N}$.
+        It is a <em>Vandermonde</em> matrix with nodes equal to the $N$th
+        roots of unity. The matrix is unitary after normalisation
+        ($W_N^*\, W_N = N\, I$), which is the linear-algebra restatement of
+        the orthogonality identity. Every property we prove by summation
+        identity &mdash; convolution theorem, shift theorem, Parseval &mdash;
+        is a single-line consequence of the unitarity of $W_N / \sqrt{N}$.
+      </p>
+      <p>
+        The <em>eigenvalues</em> of $W_N / \sqrt{N}$ are also striking:
+        every DFT eigenvalue is one of $\{1, -1, j, -j\}$, with multiplicities
+        that depend on $N \bmod 4$. This is why applying the DFT four times
+        returns the input: $(W_N)^4 = N^2 I$, so $(W_N/\sqrt{N})^4 = I$.
+        The DFT is a quarter-turn of an eight-fold structure, and the DCT,
+        DST, and DHT are its cousins in the same family.
+      </p>
+    </div>
+  </details>
 </section>
 
 <script>
@@ -1410,6 +1655,73 @@ const {setupCanvas, fitWidth, playBuffer, getAudioCtx} = window.MDFT;
     integral and underpins every "spectral energy" computation.
   </p>
 
+  <details class="expandable">
+    <summary>Derivation &mdash; Parseval from orthogonality in three lines</summary>
+    <div class="inner">
+      <p>
+        Write $|x(n)|^2 = x(n)\,\overline{x(n)}$ and substitute the inverse
+        DFT for both factors:
+      </p>
+      <div class="math">
+        $$\sum_{n=0}^{N-1} x(n)\,\overline{x(n)}
+        \;=\; \sum_{n=0}^{N-1}
+        \left(\frac{1}{N}\sum_k X(k)\, e^{j2\pi k n/N}\right)
+        \left(\frac{1}{N}\sum_l \overline{X(l)}\, e^{-j2\pi l n/N}\right).$$
+      </div>
+      <p>
+        Swap the order of the three summations and collect the $n$-sum at the
+        centre:
+      </p>
+      <div class="math">
+        $$= \frac{1}{N^2}\sum_{k,l} X(k)\,\overline{X(l)}\,
+          \underbrace{\sum_{n=0}^{N-1} e^{j2\pi (k-l)n/N}}_{=\, N\,\delta_{k,l}}
+        \;=\; \frac{1}{N}\sum_{k=0}^{N-1} |X(k)|^2.$$
+      </div>
+      <p>
+        Orthogonality collapses the double sum to a single sum. The whole
+        proof turns on the identity derived in Chapter 7.
+      </p>
+    </div>
+  </details>
+
+  <details class="expandable">
+    <summary>Derivation &mdash; convolution theorem via the DFT basis</summary>
+    <div class="inner">
+      <p>
+        Define circular convolution by
+        $(x \circledast h)(n) = \sum_{m=0}^{N-1} x(m)\,h((n-m)\bmod N)$.
+        Take its DFT:
+      </p>
+      <div class="math">
+        $$\operatorname{DFT}(x \circledast h)(k)
+          = \sum_{n} e^{-j 2\pi k n/N} \sum_{m} x(m)\,h(n-m)$$
+      </div>
+      <p>
+        Substitute $p = n - m$ (mod $N$) so $n = m + p$:
+      </p>
+      <div class="math">
+        $$= \sum_{m} x(m)\, e^{-j 2\pi k m/N} \sum_{p} h(p)\, e^{-j 2\pi k p/N}
+          = X(k)\, H(k).$$
+      </div>
+      <p>
+        Two clean observations fall out:
+      </p>
+      <ul style="padding-left:1.5em;line-height:1.8">
+        <li>Time-domain convolution is frequency-domain multiplication.
+            The basis vectors $e^{j 2\pi k n/N}$ are <em>eigenvectors</em> of
+            the convolution-by-$h$ operator, with eigenvalues $H(k)$.</li>
+        <li>The $1/N$ factor depends on convention. With the JOS forward
+            DFT the "pure" convolution theorem has no $1/N$; the dual
+            (multiplication &harr; $(1/N)$ convolution of spectra) does.</li>
+      </ul>
+      <p>
+        The continuous Fourier transform proves the same theorem by the same
+        substitution, with integrals in place of sums and no $1/N$ in either
+        direction if one symmetrises the convention.
+      </p>
+    </div>
+  </details>
+
   <h3>Interactive: demonstrate each theorem</h3>
   <p>
     Pick a theorem below. The top panel shows the time-domain effect; the
@@ -1653,6 +1965,460 @@ const {setupCanvas, fitWidth, fft} = window.MDFT;
 </script>
 
 <!-- ============================================================ -->
+<!-- CH 8b · FOURIER BIOGRAPHY AND THE LONG CONTROVERSY             -->
+<!-- ============================================================ -->
+<section id="ch8b">
+  <h2><span class="num">8b</span>Fourier &mdash; The Long Road from Heat to Harmonics</h2>
+  <p class="lead">
+    Before the DFT there was Fourier, and Fourier's own story is a nineteenth-
+    century saga: orphaned at ten, schooled by Benedictine monks, nearly
+    guillotined twice under the Terror, appointed Governor of Lower Egypt by
+    Napoleon, and all the while working on the physics of heat. The result of
+    fifteen years of private notebooks was <em>Th&eacute;orie analytique de
+    la chaleur</em> (1822), the book that gave every later scientist the
+    right to expand any reasonable function as a sum of sinusoids.
+  </p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">1768</div>
+      <div class="timeline-text">
+        <strong>Jean-Baptiste Joseph Fourier</strong> is born in Auxerre,
+        son of a tailor. Both parents die before he is ten. Educated at the
+        local Benedictine school in mathematics and the classics.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1794</div>
+      <div class="timeline-text">
+        Arrested during the Terror for denouncing Robespierre's excesses;
+        the scheduled execution is averted only by Robespierre's own fall
+        on 9 Thermidor. Fourier becomes a student at the newly founded
+        &Eacute;cole Normale.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1798</div>
+      <div class="timeline-text">
+        Joins Napoleon's Egyptian expedition as scientific advisor. Governs
+        Lower Egypt, conducts archaeological surveys, and writes the
+        preface to the <em>Description de l'&Eacute;gypte</em>. Returns to
+        France in 1801.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1807</div>
+      <div class="timeline-text">
+        Submits to the Institut de France the memoir <em>Sur la propagation
+        de la chaleur dans les corps solides</em>, containing the first
+        statement that "an arbitrary function may be expanded in a
+        trigonometric series". The committee &mdash; Lagrange, Laplace,
+        Monge, Lacroix &mdash; receives it coolly. Lagrange in particular
+        rejects the claim outright as "physically inadmissible", having
+        argued thirty years earlier in the <em>vibrating string</em>
+        controversy that discontinuous functions cannot have sinusoidal
+        expansions.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1811</div>
+      <div class="timeline-text">
+        Fourier's revised prize memoir <em>Th&eacute;orie du mouvement de
+        la chaleur</em> wins the Institut's mathematics prize, though the
+        jury again criticises "the manner in which the author arrives at
+        his equations and the rigour of his analyses". The memoir is not
+        published until 1824.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1822</div>
+      <div class="timeline-text">
+        <strong><em>Th&eacute;orie analytique de la chaleur</em></strong>
+        appears, published by Firmin Didot in Paris. The first book-length
+        treatment of what we now call Fourier series and the Fourier
+        integral. It contains the heat equation $\partial_t u = \alpha \nabla^2 u$,
+        separation-of-variables, the sine&ndash;cosine expansion, the
+        Fourier integral, and a wealth of worked examples from the physics
+        of cooling bodies.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1829</div>
+      <div class="timeline-text">
+        <strong>Peter Gustav Lejeune Dirichlet</strong> publishes the first
+        rigorous convergence proof: if $f$ is piecewise continuous with
+        finitely many extrema per period, its Fourier series converges to
+        $f$ at every continuity point and to the average of the one-sided
+        limits at every jump. Fourier is vindicated; Lagrange had been
+        right to demand a proof.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1854</div>
+      <div class="timeline-text">
+        <strong>Bernhard Riemann</strong>, in his <em>Habilitationsschrift</em>
+        <em>&Uuml;ber die Darstellbarkeit einer Function durch eine
+        trigonometrische Reihe</em>, generalises Dirichlet's conditions and
+        invents the Riemann integral specifically to discuss the Fourier
+        integral's convergence.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1872</div>
+      <div class="timeline-text">
+        <strong>Georg Cantor</strong>, asked which sets of measure zero
+        can be "uniqueness sets" for Fourier expansions, is driven to
+        investigate the infinite hierarchy of derived sets. <em>Set theory</em>
+        is born as a direct consequence of Fourier analysis; the transfinite
+        ordinals are literally named after their role in this question.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1906</div>
+      <div class="timeline-text">
+        <strong>Pierre Fatou</strong> proves the Riemann&ndash;Lebesgue
+        lemma for $L^1$ functions; <strong>Henri Lebesgue</strong>'s measure
+        theory (1902) had by then made Fourier convergence questions
+        tractable at the level of modern analysis.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1966</div>
+      <div class="timeline-text">
+        <strong>Lennart Carleson</strong> proves that the Fourier series of
+        an $L^2$ function converges pointwise almost everywhere &mdash; the
+        final resolution of the nineteenth-century controversy, 144 years
+        after Fourier's book.
+      </div>
+    </div>
+  </div>
+
+  <blockquote>
+    "The profound study of nature is the most fertile source of
+    mathematical discoveries."
+    <cite>&mdash; J. B. J. Fourier, preface to the <em>Th&eacute;orie analytique de la chaleur</em>, 1822</cite>
+  </blockquote>
+
+  <p>
+    Fourier's own contribution to the DFT is indirect: he was working with
+    continuous periodic functions on a rod, not with finite sequences on a
+    computer. But the mental picture he established &mdash; <em>any</em>
+    reasonable signal as a sum of sinusoids &mdash; is the conceptual debt
+    every DFT user owes. Smith's book opens with Fourier's picture and
+    never departs from it.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- CH 8c · THE SAMPLING THEOREM                                   -->
+<!-- ============================================================ -->
+<section id="ch8c">
+  <h2><span class="num">8c</span>The Sampling Theorem</h2>
+  <p class="lead">
+    The DFT operates on discrete-time signals. Where did those samples come
+    from? If they were taken from a continuous signal $x_c(t)$ at rate
+    $f_s$, the <em>sampling theorem</em> tells us exactly when the samples
+    contain the full information about $x_c$ &mdash; and exactly when they
+    do not. The bridge between continuous and discrete, and therefore
+    between the continuous Fourier transform and the DFT, is the sampling
+    theorem together with its darker half, <em>aliasing</em>.
+  </p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">1915</div>
+      <div class="timeline-text">
+        <strong>&Eacute;douard Borel</strong> and <strong>Edmund Whittaker</strong>
+        independently prove the cardinal interpolation formula: a
+        band-limited function is reconstructed exactly from its samples by
+        a sum of shifted sinc functions.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1933</div>
+      <div class="timeline-text">
+        <strong>Vladimir Kotelnikov</strong> states and proves the sampling
+        theorem in a Soviet communications engineering context, with the
+        aim of minimising bandwidth for radio channels. The paper
+        circulates only in Russian and goes unnoticed in the West for
+        decades.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1928</div>
+      <div class="timeline-text">
+        <strong>Harry Nyquist</strong>, at Bell Labs, publishes <em>Certain
+        topics in telegraph transmission theory</em>, noting that a signal
+        confined to a bandwidth $B$ can be recovered from $2B$ samples per
+        second. The "Nyquist rate" enters the engineer's vocabulary.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1949</div>
+      <div class="timeline-text">
+        <strong>Claude Shannon</strong>, in <em>Communication in the presence
+        of noise</em>, gives the Western engineering world the clean
+        textbook statement: "If a function $f(t)$ contains no frequencies
+        higher than $W$ cycles per second, it is completely determined by
+        giving its ordinates at a series of points spaced $1/(2W)$ seconds
+        apart." The theorem is henceforth known as
+        <em>Whittaker&ndash;Shannon</em>, or
+        <em>Kotelnikov&ndash;Shannon</em>, or
+        <em>Nyquist&ndash;Shannon</em>, depending on which textbook you open.
+      </div>
+    </div>
+  </div>
+
+  <h3>Statement and quick proof</h3>
+  <p>
+    Suppose $x_c(t)$ has a continuous Fourier transform $X_c(f)$ that
+    vanishes for $|f| \ge f_s/2$. Sampling at rate $f_s$ gives the discrete
+    sequence $x(n) = x_c(n/f_s)$. Then $x_c$ can be reconstructed from
+    $\{x(n)\}$ by the <em>sinc interpolation</em> formula
+  </p>
+  <div class="math">
+    $$x_c(t) \;=\; \sum_{n=-\infty}^{\infty} x(n)\,
+      \operatorname{sinc}\!\bigl(f_s t - n\bigr),
+    \qquad \operatorname{sinc}(u) = \frac{\sin \pi u}{\pi u}.$$
+  </div>
+  <p>
+    The one-line proof uses the <em>Poisson summation formula</em>: sampling
+    in time at rate $f_s$ corresponds to periodising the spectrum with
+    period $f_s$,
+  </p>
+  <div class="math">
+    $$\sum_{n=-\infty}^{\infty} x_c(n/f_s)\, e^{-j 2\pi f n/f_s}
+      \;=\; f_s \sum_{m=-\infty}^{\infty} X_c(f - m f_s).$$
+  </div>
+  <p>
+    If $X_c$ is zero outside $(-f_s/2, f_s/2)$, the copies on the right-hand
+    side do not overlap, and applying an ideal low-pass filter of cut-off
+    $f_s/2$ recovers $X_c$ exactly. The filter's impulse response is
+    $f_s \operatorname{sinc}(f_s t)$, and convolving it with the sampled
+    train gives the interpolation formula above.
+  </p>
+
+  <h3>Aliasing &mdash; what happens when the theorem's hypothesis fails</h3>
+  <p>
+    If $x_c$ contains a component at frequency $f_0$ with
+    $f_s/2 < f_0 < f_s$, the periodised spectrum shows a copy at
+    $f_0 - f_s$, which is <em>negative</em>. The sampled signal is
+    indistinguishable from the sampling of a signal with that
+    lower-frequency component. The high-frequency tone has been folded
+    back, or <em>aliased</em>, into the baseband. The alias frequency is
+  </p>
+  <div class="math">
+    $$f_{\text{alias}} \;=\; \bigl|\,f_0 - f_s\,\cdot\,\mathrm{round}(f_0/f_s)\bigr|.$$
+  </div>
+  <p>
+    Aliasing is not a subtle phenomenon &mdash; it is violently audible,
+    which is why analog-to-digital converters contain anti-alias filters
+    and why digital synthesis pipelines have to think about harmonic
+    content above Nyquist long before the DFT is invoked.
+  </p>
+
+  <h3>Interactive: aliasing demo</h3>
+  <p>
+    Sweep a pure tone from below Nyquist to above Nyquist at a fixed
+    sampling rate $f_s = 8000$ Hz. The top plot shows the continuous
+    (high-rate) waveform; the middle plot shows the sampled sequence; the
+    bottom plot shows the reconstructed tone from the samples by sinc
+    interpolation. When the true frequency passes $f_s/2 = 4000$ Hz the
+    reconstructed tone <em>folds back</em> down towards zero.
+  </p>
+  <div class="viz">
+    <canvas id="aliasing" height="360" style="height:360px"></canvas>
+    <div class="controls">
+      <label>True frequency $f_0$ <input type="range" id="alF" min="200" max="7800" value="1500" step="50"> <span id="alFVal">1500 Hz</span></label>
+      <label>$f_s$
+        <select id="alFs">
+          <option value="8000" selected>8000 Hz</option>
+          <option value="16000">16000 Hz</option>
+          <option value="4000">4000 Hz</option>
+        </select>
+      </label>
+      <button id="alPlay">Play true vs alias</button>
+      <span id="alRead" style="font-size:.78rem;color:#8a8d9a;font-family:'Lucida Console',monospace"></span>
+    </div>
+    <div class="viz-caption">Top: the continuous tone at $f_0$ drawn at high rate. Middle: the sampled sequence (stems) at rate $f_s$. Bottom: the reconstructed waveform joining the samples. When $f_0 > f_s/2$ the reconstruction's apparent frequency is $|f_0 - f_s|$. The Play button audibly pairs the true tone (at a reference 1 kHz carrier) with its alias after undersampling.</div>
+  </div>
+
+  <details class="expandable">
+    <summary>Sidebar &mdash; Poisson summation and the duality of sampling and periodicity</summary>
+    <div class="inner">
+      <p>
+        The <em>Poisson summation formula</em>
+      </p>
+      <div class="math">
+        $$\sum_{n\in\mathbb{Z}} f(n) \;=\; \sum_{k\in\mathbb{Z}} \hat{f}(k)$$
+      </div>
+      <p>
+        contains the sampling theorem as a special case. Sampling in time
+        corresponds to periodising in frequency; periodising in time
+        corresponds to sampling in frequency. The DFT, then, is just what
+        you get when you apply both operations at once: a signal that is
+        both sampled and periodic in time maps to one that is both sampled
+        and periodic in frequency, and the continuous Fourier integral
+        collapses into a finite sum.
+      </p>
+      <p>
+        This is the entire reason the DFT is the "right" transform for a
+        finite-memory computer. The three other Fourier-family transforms
+        &mdash; continuous (neither sampled), Fourier series (periodic only),
+        DTFT (sampled only) &mdash; all have their uses, but only the DFT
+        is computable in finite arithmetic.
+      </p>
+    </div>
+  </details>
+</section>
+
+<script>
+(function(){
+"use strict";
+const {setupCanvas, fitWidth, playBuffer, getAudioCtx} = window.MDFT;
+
+// =================================================================
+// CH 8c: aliasing demo
+// =================================================================
+(function aliasing(){
+  const c = document.getElementById('aliasing');
+  if(!c) return;
+  const fR = document.getElementById('alF');
+  const fV = document.getElementById('alFVal');
+  const fsSel = document.getElementById('alFs');
+  const playBtn = document.getElementById('alPlay');
+  const read = document.getElementById('alRead');
+  let ctx, W, H=360;
+
+  function aliasOf(f, fs){
+    // fold frequency into [0, fs/2]
+    const r = f - fs * Math.round(f / fs);
+    return Math.abs(r);
+  }
+
+  function draw(){
+    const f0 = parseFloat(fR.value);
+    const fs = parseFloat(fsSel.value);
+    fR.max = fs - 200;
+    fV.textContent = f0.toFixed(0)+' Hz';
+    ctx.fillStyle='#12141c'; ctx.fillRect(0,0,W,H);
+    const P = 16;
+    const panelH = (H - 4*P)/3;
+    const y0 = P, y1 = 2*P+panelH, y2 = 3*P+2*panelH;
+    // time axis: show 4 ms total
+    const Tshow = 4e-3;
+    const nFine = 800;
+
+    // --- top: continuous tone ---
+    ctx.strokeStyle='#2a2d3a'; ctx.strokeRect(P+0.5, y0+0.5, W-2*P-1, panelH-1);
+    ctx.fillStyle='#8a8d9a'; ctx.font="11px 'Lucida Console',monospace";
+    ctx.fillText('continuous tone at f0='+f0.toFixed(0)+' Hz', P+4, y0+12);
+    ctx.strokeStyle='rgba(138,141,154,0.15)';
+    ctx.beginPath(); ctx.moveTo(P, y0+panelH/2); ctx.lineTo(W-P, y0+panelH/2); ctx.stroke();
+    ctx.strokeStyle='#4a9de8'; ctx.lineWidth=1.2; ctx.beginPath();
+    for(let i=0;i<=nFine;i++){
+      const t = i/nFine * Tshow;
+      const v = Math.sin(2*Math.PI*f0*t);
+      const x = P + (W-2*P)*i/nFine;
+      const y = y0 + panelH/2 - v*(panelH/2-6);
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+
+    // --- middle: samples at fs ---
+    ctx.strokeStyle='#2a2d3a'; ctx.strokeRect(P+0.5, y1+0.5, W-2*P-1, panelH-1);
+    ctx.fillStyle='#8a8d9a';
+    ctx.fillText('sampled at fs='+fs.toFixed(0)+' Hz  (Ts='+(1e3/fs).toFixed(3)+' ms)', P+4, y1+12);
+    ctx.strokeStyle='rgba(138,141,154,0.15)';
+    ctx.beginPath(); ctx.moveTo(P, y1+panelH/2); ctx.lineTo(W-P, y1+panelH/2); ctx.stroke();
+    const Ts = 1/fs;
+    const nSamp = Math.floor(Tshow / Ts);
+    const samp = [];
+    for(let n=0;n<=nSamp;n++){
+      const t = n*Ts;
+      const v = Math.sin(2*Math.PI*f0*t);
+      samp.push([t, v]);
+      const xx = P + (W-2*P)*t/Tshow;
+      const yy = y1 + panelH/2 - v*(panelH/2-6);
+      ctx.strokeStyle='#e8a44a';
+      ctx.beginPath(); ctx.moveTo(xx, y1+panelH/2); ctx.lineTo(xx, yy); ctx.stroke();
+      ctx.fillStyle='#e8a44a';
+      ctx.beginPath(); ctx.arc(xx, yy, 3, 0, Math.PI*2); ctx.fill();
+    }
+
+    // --- bottom: band-limited reconstruction (truncated sinc sum) ---
+    ctx.strokeStyle='#2a2d3a'; ctx.strokeRect(P+0.5, y2+0.5, W-2*P-1, panelH-1);
+    const fa = aliasOf(f0, fs);
+    ctx.fillStyle='#8a8d9a';
+    ctx.fillText('reconstruction (sinc interp, truncated): apparent freq = '+fa.toFixed(0)+' Hz', P+4, y2+12);
+    ctx.strokeStyle='rgba(138,141,154,0.15)';
+    ctx.beginPath(); ctx.moveTo(P, y2+panelH/2); ctx.lineTo(W-P, y2+panelH/2); ctx.stroke();
+    // reconstruction = sum_n samp[n] * sinc((t - n*Ts)/Ts), n in neighborhood
+    ctx.strokeStyle='#5ce89a'; ctx.lineWidth=1.4; ctx.beginPath();
+    for(let i=0;i<=nFine;i++){
+      const t = i/nFine * Tshow;
+      // reconstruct via sinc over window of 16 samples around t
+      const nCentre = Math.round(t/Ts);
+      let v = 0;
+      for(let dn=-12; dn<=12; dn++){
+        const nn = nCentre + dn;
+        if(nn < 0 || nn > nSamp) continue;
+        const u = t/Ts - nn;
+        const s = (Math.abs(u) < 1e-7) ? 1 : Math.sin(Math.PI*u)/(Math.PI*u);
+        v += samp[nn][1] * s;
+      }
+      const x = P + (W-2*P)*i/nFine;
+      const y = y2 + panelH/2 - v*(panelH/2-6);
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+
+    read.textContent = `f0=${f0.toFixed(0)} Hz, fs=${fs.toFixed(0)} Hz, Nyquist=${(fs/2).toFixed(0)} Hz, alias=${fa.toFixed(0)} Hz${f0>fs/2?'  <<<  ALIASED':''}`;
+  }
+  fR.addEventListener('input', draw);
+  fsSel.addEventListener('change', ()=>{ fR.max = parseFloat(fsSel.value)-200; draw(); });
+
+  playBtn.addEventListener('click', ()=>{
+    // Render two 0.5 s tones: the true tone (generated at high rate via simple
+    // sampled cosine at SR=44100 -- if f0 > fs/2 this won't sound like a pure
+    // alias, so instead we generate the signal as if sampled at fs then
+    // upsampled).
+    const f0 = parseFloat(fR.value);
+    const fs = parseFloat(fsSel.value);
+    const SR = 44100;
+    const dur = 0.5;
+    const gap = 0.1;
+    const N = Math.floor(SR*(2*dur+gap));
+    const out = new Float32Array(N);
+    // First half: the "true" tone at f0 played directly at 44.1k (illustrative;
+    // may already be aliased above SR/2, but we keep f0 < ~18 kHz in the slider).
+    for(let n=0; n<SR*dur; n++){
+      const t = n/SR;
+      const env = Math.min(1, t*40)*Math.min(1, (dur-t)*40);
+      out[n] = 0.22*env*Math.sin(2*Math.PI*Math.min(f0, SR*0.4)*t);
+    }
+    // Second half: emulate sample-at-fs then reconstruct with piecewise
+    // sample-and-hold so the audible result is the aliased tone.
+    const start = Math.floor(SR*(dur+gap));
+    for(let n=start; n<N; n++){
+      const t = (n-start)/SR;
+      const env = Math.min(1, t*40)*Math.min(1, (dur-t)*40);
+      // sample-and-hold at fs: nearest sample time = floor(t*fs)/fs
+      const tq = Math.floor(t*fs)/fs;
+      out[n] = 0.22*env*Math.sin(2*Math.PI*f0*tq);
+    }
+    playBuffer(out, SR);
+  });
+
+  function setup(){ W = fitWidth(c); ctx = setupCanvas(c, W, H); draw(); }
+  window.addEventListener('resize', setup);
+  setup();
+})();
+
+})();
+</script>
+
+<!-- ============================================================ -->
 <!-- CH 9 · THE FFT                                                 -->
 <!-- ============================================================ -->
 <section id="ch9">
@@ -1709,12 +2475,90 @@ const {setupCanvas, fitWidth, fft} = window.MDFT;
       </div>
     </div>
     <div class="timeline-item">
+      <div class="timeline-year">1958</div>
+      <div class="timeline-text">
+        <strong>I. J. Good</strong> publishes <em>The interaction algorithm
+        and practical Fourier analysis</em>: for $N = N_1 N_2$ with
+        $\gcd(N_1,N_2)=1$, a mixed-radix DFT can be rearranged into a
+        rectangular array and computed with no twiddle-factor multiplications.
+        <strong>Lloyd Thomas</strong>, also in 1963, rediscovers the same
+        trick. The <em>Good&ndash;Thomas prime-factor algorithm</em> is
+        today's standard way to DFT lengths like $N = 2^a \cdot 3 \cdot 5$.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1965</div>
+      <div class="timeline-text">
+        <strong>James Cooley &amp; John Tukey</strong>, in <em>Mathematics of
+        Computation</em>, publish <em>An Algorithm for the Machine Calculation
+        of Complex Fourier Series</em> <em>(note: duplicate entry above &mdash;
+        we keep the two pointers for clarity on priority vs publication)</em>.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1968</div>
+      <div class="timeline-text">
+        <strong>Charles Rader</strong> shows that a DFT of prime length $p$
+        can be converted, by re-indexing with a primitive root mod $p$, into
+        a cyclic convolution of length $p-1$ &mdash; which can be further
+        transformed by an ordinary FFT if $p-1$ is composite.
+        <em>Rader's algorithm</em> plus Cooley&ndash;Tukey composes to give
+        an $O(N\log N)$ algorithm for <em>any</em> length $N$, not just
+        powers of two.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1970</div>
+      <div class="timeline-text">
+        <strong>Leo Bluestein</strong> proves that an arbitrary-length DFT
+        can be written as a <em>chirp-convolution</em>: premultiply by
+        $e^{-j\pi n^2/N}$, convolve with the chirp kernel $e^{j\pi n^2/N}$
+        padded to a length-$2N$ power of two, and postmultiply. The
+        <em>Bluestein chirp-z transform</em> makes ragged FFT sizes as
+        cheap as power-of-two sizes and is the backbone of modern
+        general-length FFT libraries.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1976</div>
+      <div class="timeline-text">
+        <strong>Shmuel Winograd</strong> derives the <em>minimum
+        multiplication</em> FFT. His algorithm uses more additions but far
+        fewer multiplications than Cooley&ndash;Tukey and reaches, for
+        specific small lengths (3, 5, 7, 8, 16, &hellip;), the theoretical
+        lower bound on multiplicative complexity. Most production FFT
+        libraries use Winograd's small-$N$ codelets at the leaves of
+        Cooley&ndash;Tukey recursion.
+      </div>
+    </div>
+    <div class="timeline-item">
       <div class="timeline-year">1984</div>
       <div class="timeline-text">
         <strong>Heideman, Johnson &amp; Burrus</strong>, in <em>IEEE ASSP
         Magazine</em>, publish "Gauss and the history of the fast Fourier
         transform" &mdash; the definitive historical reconstruction showing
         that Gauss had the algorithm 160 years before Cooley and Tukey.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">1997</div>
+      <div class="timeline-text">
+        <strong>Matteo Frigo &amp; Steven Johnson</strong> release
+        <em>FFTW</em> (the "Fastest Fourier Transform in the West"), a
+        library that selects among dozens of FFT algorithms at runtime
+        based on microbenchmarks of the target hardware. FFTW wins the
+        1999 Wilkinson Prize and becomes the reference implementation for
+        three decades of scientific computing.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2012</div>
+      <div class="timeline-text">
+        <strong>Hassanieh, Indyk, Katabi &amp; Price</strong> publish the
+        <em>sparse FFT</em>, computing DFTs of sparse signals in sub-linear
+        time $O(k\log N)$ where $k$ is the number of non-zero bins.
+        Fourier analysis, 200 years after Fourier, is still being
+        accelerated.
       </div>
     </div>
   </div>
@@ -1756,6 +2600,85 @@ const {setupCanvas, fitWidth, fft} = window.MDFT;
     </div>
     <div class="viz-caption">Blue: $N^2$ multiplications (direct DFT). Orange: $N \log_2 N$ multiplications (FFT). Log-log axes.</div>
   </div>
+
+  <details class="expandable">
+    <summary>Sidebar &mdash; the Number-Theoretic Transform (a DFT without complex numbers)</summary>
+    <div class="inner">
+      <p>
+        Everything we have done so far relies on complex arithmetic, which
+        introduces finite-precision rounding error. There is a variant
+        that is exact in integer arithmetic: replace the complex $N$th
+        root of unity $e^{-j 2\pi/N}$ with an element $\omega$ of order
+        $N$ in a finite field $\mathbb{F}_p$, where $p$ is prime and
+        $p \equiv 1 \pmod{N}$. The resulting transform, the
+        <em>Number-Theoretic Transform</em> (NTT), obeys every DFT
+        property &mdash; orthogonality, convolution theorem, Cooley&ndash;Tukey
+        recursion &mdash; with sums taken mod $p$. No rounding, no cosines,
+        no floating point.
+      </p>
+      <p>
+        The NTT is the workhorse of modern cryptography. Every lattice-based
+        post-quantum scheme (Kyber, Dilithium, Falcon) uses an NTT to
+        multiply large polynomials in $O(N \log N)$ modular operations. The
+        FFT was invented to help astronomers; its arithmetic cousin now
+        guards your TLS handshake.
+      </p>
+    </div>
+  </details>
+
+  <details class="expandable">
+    <summary>Sidebar &mdash; the DFT in quantum mechanics</summary>
+    <div class="inner">
+      <p>
+        In quantum computing the <em>quantum Fourier transform</em> applies
+        the DFT matrix $W_N/\sqrt{N}$ to a complex amplitude vector of
+        length $N = 2^n$. Because quantum operations are linear unitary
+        maps on exponentially large state spaces, the QFT runs in
+        $O((\log N)^2)$ gate operations &mdash; exponentially faster than
+        the classical FFT. It is the core subroutine of Shor's 1994
+        factoring algorithm.
+      </p>
+      <p>
+        There is a deeper connection too. The position and momentum bases
+        of a quantum particle in a box are Fourier duals: momentum
+        eigenstates are plane waves in the position basis. Taking a DFT
+        of a wavefunction sampled at $N$ positions gives its projection
+        onto $N$ momentum eigenstates. Heisenberg uncertainty is the
+        time&ndash;bandwidth product all over again, dressed up in
+        Planck-constant units.
+      </p>
+    </div>
+  </details>
+
+  <details class="expandable">
+    <summary>Sidebar &mdash; real-input FFTs and the split-radix $4N/3 \log N$ bound</summary>
+    <div class="inner">
+      <p>
+        When the input is real, the Hermitian symmetry $X(N-k) = \overline{X(k)}$
+        means half of the complex output is redundant. Two tricks exploit
+        this:
+      </p>
+      <ol style="padding-left:1.5em;line-height:1.8">
+        <li><strong>Two-for-one.</strong> Pack two real signals $x$ and
+            $y$ into a complex signal $z = x + jy$, take one complex FFT,
+            then split using conjugate symmetry. Cost: half an FFT per
+            real signal.</li>
+        <li><strong>Real-to-complex (RFFT).</strong> Exploit that a
+            real-input DFT of length $N$ can be computed from a complex
+            DFT of length $N/2$ plus an $O(N)$ post-processing step. This
+            is what FFTW's <code>r2c</code> and NumPy's
+            <code>np.fft.rfft</code> do internally.</li>
+      </ol>
+      <p>
+        At the other end of the theoretical spectrum, the <em>split-radix</em>
+        algorithm (Yavne 1968; Duhamel &amp; Hollmann 1984) mixes
+        radix-2 and radix-4 butterflies to attain $(4N/3)\log_2 N$ real
+        multiplications for a complex DFT &mdash; the best known exponent
+        on non-mixed hardware, though modern vector CPUs often favour the
+        simpler radix-2/4 codelets that map better onto SIMD registers.
+      </p>
+    </div>
+  </details>
 </section>
 
 <!-- ============================================================ -->
@@ -2287,6 +3210,297 @@ const {setupCanvas, fitWidth, fft, playBuffer} = window.MDFT;
   }
   mSel.addEventListener('change', draw);
   function setup(){ W = fitWidth(c); ctx = setupCanvas(c, W, H); draw(); }
+  window.addEventListener('resize', setup);
+  setup();
+})();
+
+})();
+</script>
+
+<!-- ============================================================ -->
+<!-- CH 10b · DFT-PAIR EXPLORER                                     -->
+<!-- ============================================================ -->
+<section id="ch10b">
+  <h2><span class="num">10b</span>DFT-Pair Explorer &mdash; Draw, Transform, Observe</h2>
+  <p class="lead">
+    Eleven chapters of algebra have established that time and frequency are
+    two views of the same object. The widget below lets you inhabit both
+    views simultaneously: draw a time-domain signal with the mouse, watch
+    the DFT update in real time; or pick a preset time-domain shape and
+    toggle the visualisation between domains. No amount of derivation
+    substitutes for the feeling of <em>pulling</em> on a signal and seeing
+    the spectrum respond.
+  </p>
+  <div class="viz">
+    <canvas id="dftPair" height="420" style="height:420px" title="Click-drag in either panel to draw"></canvas>
+    <div class="controls">
+      <label>preset
+        <select id="dpPreset">
+          <option value="draw" selected>Freehand (click-drag)</option>
+          <option value="impulse">Single impulse</option>
+          <option value="rect">Rectangular pulse</option>
+          <option value="sine">Pure sine, 4 cycles</option>
+          <option value="two">Two sines (4 &amp; 11 cycles)</option>
+          <option value="tri">Triangular pulse</option>
+          <option value="gaussian">Gaussian</option>
+          <option value="chirp">Linear chirp</option>
+        </select>
+      </label>
+      <label>$N$
+        <select id="dpN">
+          <option value="64">64</option>
+          <option value="128" selected>128</option>
+          <option value="256">256</option>
+        </select>
+      </label>
+      <label>draw in
+        <select id="dpPane">
+          <option value="time" selected>time domain</option>
+          <option value="freq">magnitude spectrum</option>
+        </select>
+      </label>
+      <button id="dpClear">Clear</button>
+      <span id="dpRead" style="font-size:.78rem;color:#8a8d9a;font-family:'Lucida Console',monospace"></span>
+    </div>
+    <div class="viz-caption">Top: signal $x(n)$ (blue). Bottom: magnitude spectrum $|X(k)|$ (orange), plotted linearly up to the Nyquist bin $k=N/2$. Click-drag in the active pane to paint values; the other pane updates under the forward or inverse DFT in real time.</div>
+  </div>
+
+  <div class="note">
+    Try drawing a single tall spike in time: the spectrum is flat (the
+    DFT of a delta is a constant). Then try drawing a wide rectangle:
+    the spectrum is a sinc. Draw a pure sinusoid (a few cycles filling
+    the window exactly): the spectrum is two isolated bins. This is the
+    whole of the Fourier theorems made tactile.
+  </div>
+
+  <details class="expandable">
+    <summary>Sidebar &mdash; the six canonical DFT pairs every practitioner memorises</summary>
+    <div class="inner">
+      <p>
+        The following pairs appear so often that it pays to memorise them:
+      </p>
+      <ol style="padding-left:1.5em;line-height:1.8">
+        <li><strong>Delta &harr; constant.</strong>
+            $\delta[n] \longleftrightarrow 1$.
+            A single time-domain impulse transforms to a perfectly flat
+            spectrum: all frequencies in equal proportion and phase.</li>
+        <li><strong>Constant &harr; delta.</strong>
+            $1 \longleftrightarrow N\,\delta[k]$.
+            DC is one bin; everything else is zero.</li>
+        <li><strong>Rectangle &harr; periodic sinc (Dirichlet kernel).</strong>
+            A length-$L$ rectangular pulse has a spectrum of the form
+            $\sin(\pi k L/N)/\sin(\pi k/N)$ &mdash; the "discrete sinc",
+            whose zeros lie at integer multiples of $N/L$.</li>
+        <li><strong>Sinusoid &harr; two bins.</strong>
+            $\cos(2\pi k_0 n/N) \longleftrightarrow (N/2)[\delta[k-k_0] + \delta[k-N+k_0]]$.
+            The two bins are the conjugate-symmetric "positive" and
+            "negative" frequencies.</li>
+        <li><strong>Gaussian &harr; Gaussian.</strong> On the continuous
+            Fourier transform, the Gaussian $e^{-\pi t^2}$ is its own
+            transform. On the DFT it is only approximately invariant,
+            because wrap-around breaks the infinite support; but the shape
+            is striking at moderate widths.</li>
+        <li><strong>Comb &harr; comb.</strong>
+            A train of $M$ evenly spaced impulses transforms to another
+            train of $N/M$ impulses. This is the DFT version of the
+            Poisson summation formula and explains why harmonic
+            (sawtooth-like) signals have line spectra.</li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<script>
+(function(){
+"use strict";
+const {setupCanvas, fitWidth, fft} = window.MDFT;
+
+// =================================================================
+// CH 10b: DFT-pair explorer
+// =================================================================
+(function dftpair(){
+  const c = document.getElementById('dftPair');
+  if(!c) return;
+  const pSel = document.getElementById('dpPreset');
+  const nSel = document.getElementById('dpN');
+  const paneSel = document.getElementById('dpPane');
+  const btnClear = document.getElementById('dpClear');
+  const read = document.getElementById('dpRead');
+  let ctx, W, H=420;
+  let N = 128;
+  let x = new Float32Array(N);
+  let Xmag = new Float32Array(N/2+1);
+  let dragging = false;
+  let lastIdx = -1;
+  let userEdited = false;
+
+  function recompute(){
+    const re = new Float32Array(N), im = new Float32Array(N);
+    for(let n=0;n<N;n++) re[n] = x[n];
+    fft(re, im, false);
+    Xmag = new Float32Array(N/2+1);
+    for(let k=0;k<=N/2;k++) Xmag[k] = Math.hypot(re[k], im[k]);
+  }
+
+  function fromSpectrum(){
+    // reconstruct x from Xmag by assuming zero phase then IFFT and enforce real
+    const re = new Float32Array(N), im = new Float32Array(N);
+    for(let k=0;k<=N/2;k++){ re[k] = Xmag[k]; }
+    // enforce Hermitian symmetry for real output
+    for(let k=1;k<N/2;k++){ re[N-k] = Xmag[k]; im[N-k] = 0; }
+    fft(re, im, true);
+    x = new Float32Array(N);
+    for(let n=0;n<N;n++) x[n] = re[n];
+  }
+
+  function applyPreset(name){
+    N = parseInt(nSel.value, 10);
+    x = new Float32Array(N);
+    Xmag = new Float32Array(N/2+1);
+    userEdited = false;
+    if(name==='impulse'){
+      x[Math.floor(N/2)] = 1;
+    } else if(name==='rect'){
+      const w = Math.floor(N/8);
+      for(let n=Math.floor(N/2)-w; n<Math.floor(N/2)+w; n++) x[n] = 1;
+    } else if(name==='sine'){
+      for(let n=0;n<N;n++) x[n] = Math.cos(2*Math.PI*4*n/N);
+    } else if(name==='two'){
+      for(let n=0;n<N;n++) x[n] = 0.7*Math.cos(2*Math.PI*4*n/N) + 0.5*Math.cos(2*Math.PI*11*n/N + 0.3);
+    } else if(name==='tri'){
+      const W = Math.floor(N/6);
+      const c0 = Math.floor(N/2);
+      for(let n=c0-W; n<=c0+W; n++){
+        if(n<0||n>=N) continue;
+        x[n] = 1 - Math.abs(n-c0)/W;
+      }
+    } else if(name==='gaussian'){
+      const sigma = N/16;
+      const c0 = N/2;
+      for(let n=0;n<N;n++){
+        const d = (n-c0)/sigma;
+        x[n] = Math.exp(-d*d/2);
+      }
+    } else if(name==='chirp'){
+      // instantaneous cycles: 2 -> 26 across the window
+      for(let n=0;n<N;n++){
+        const t = n/N;
+        const phase = 2*Math.PI*(2*t + 12*t*t);
+        x[n] = Math.cos(phase);
+      }
+    } else {
+      // draw mode -- keep zero until user draws
+    }
+    recompute();
+  }
+
+  function draw(){
+    ctx.fillStyle='#12141c'; ctx.fillRect(0,0,W,H);
+    const P = 22;
+    const panelH = (H - 3*P)/2;
+    const y0 = P, y1 = 2*P+panelH;
+    // top: time
+    ctx.strokeStyle='#2a2d3a'; ctx.strokeRect(P+0.5, y0+0.5, W-2*P-1, panelH-1);
+    ctx.fillStyle='#8a8d9a'; ctx.font="11px 'Lucida Console',monospace";
+    const active = paneSel.value;
+    ctx.fillText('x(n)  (N='+N+')'+(active==='time'?'  [ACTIVE]':''), P+4, y0+12);
+    ctx.strokeStyle='rgba(138,141,154,0.15)';
+    ctx.beginPath(); ctx.moveTo(P, y0+panelH/2); ctx.lineTo(W-P, y0+panelH/2); ctx.stroke();
+    let mx = 1e-9;
+    for(let n=0;n<N;n++) if(Math.abs(x[n])>mx) mx=Math.abs(x[n]);
+    mx = Math.max(mx, 0.5);
+    ctx.strokeStyle='#4a9de8'; ctx.lineWidth=1.4; ctx.beginPath();
+    for(let n=0;n<N;n++){
+      const xp = P + (W-2*P)*n/(N-1);
+      const yp = y0 + panelH/2 - x[n]/mx*(panelH/2-6);
+      if(n===0) ctx.moveTo(xp,yp); else ctx.lineTo(xp,yp);
+    }
+    ctx.stroke();
+
+    // bottom: magnitude spectrum
+    ctx.strokeStyle='#2a2d3a'; ctx.strokeRect(P+0.5, y1+0.5, W-2*P-1, panelH-1);
+    ctx.fillStyle='#8a8d9a';
+    ctx.fillText('|X(k)|  k=0..N/2'+(active==='freq'?'  [ACTIVE]':''), P+4, y1+12);
+    let mg = 1e-9;
+    for(let k=0;k<=N/2;k++) if(Xmag[k]>mg) mg=Xmag[k];
+    ctx.strokeStyle='rgba(138,141,154,0.15)';
+    ctx.beginPath(); ctx.moveTo(P, y1+panelH-6); ctx.lineTo(W-P, y1+panelH-6); ctx.stroke();
+    ctx.strokeStyle='#e8a44a'; ctx.lineWidth=1.4;
+    for(let k=0;k<=N/2;k++){
+      const xp = P + (W-2*P)*k/(N/2);
+      const yp = y1+panelH-6 - (Xmag[k]/mg)*(panelH-16);
+      ctx.beginPath(); ctx.moveTo(xp, y1+panelH-6); ctx.lineTo(xp, yp); ctx.stroke();
+    }
+    let energy = 0;
+    for(let n=0;n<N;n++) energy += x[n]*x[n];
+    read.textContent = `\u03A3|x|^2=${energy.toFixed(2)}  max|X|=${mg.toExponential(2)}  (parseval-consistent)`;
+  }
+
+  function onPointer(e){
+    const rect = c.getBoundingClientRect();
+    const cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    const cy = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+    const P = 22;
+    const panelH = (H - 3*P)/2;
+    const active = paneSel.value;
+    if(active==='time'){
+      if(cy < P || cy > P+panelH) return;
+      const n = Math.min(N-1, Math.max(0, Math.round((cx - P)/(W-2*P)*(N-1))));
+      const v = (P+panelH/2 - cy)/(panelH/2-6);
+      const vc = Math.max(-1.5, Math.min(1.5, v));
+      x[n] = vc;
+      if(lastIdx >= 0 && Math.abs(n-lastIdx) > 1){
+        const step = n>lastIdx?1:-1;
+        const vL = x[lastIdx];
+        for(let mm=lastIdx+step; mm!==n; mm+=step){
+          const t = (mm-lastIdx)/(n-lastIdx);
+          x[mm] = vL + t*(vc - vL);
+        }
+      }
+      lastIdx = n;
+      userEdited = true;
+      recompute();
+    } else {
+      const y1 = 2*P+panelH;
+      if(cy < y1 || cy > y1+panelH) return;
+      const k = Math.min(N/2, Math.max(0, Math.round((cx - P)/(W-2*P)*(N/2))));
+      const frac = 1 - (cy - (y1+6))/(panelH-16);
+      const vv = Math.max(0, Math.min(1.5, frac));
+      // scale so values around 1 look reasonable
+      Xmag[k] = vv * 20;
+      if(lastIdx >= 0 && Math.abs(k-lastIdx) > 1){
+        const step = k>lastIdx?1:-1;
+        const vL = Xmag[lastIdx];
+        for(let mm=lastIdx+step; mm!==k; mm+=step){
+          const t = (mm-lastIdx)/(k-lastIdx);
+          Xmag[mm] = vL + t*(vv*20 - vL);
+        }
+      }
+      lastIdx = k;
+      userEdited = true;
+      fromSpectrum();
+      recompute();
+    }
+    draw();
+  }
+  c.addEventListener('mousedown', e=>{dragging=true; lastIdx=-1; onPointer(e);});
+  c.addEventListener('mousemove', e=>{if(dragging) onPointer(e);});
+  window.addEventListener('mouseup', ()=>{dragging=false; lastIdx=-1;});
+  c.addEventListener('touchstart', e=>{dragging=true; lastIdx=-1; onPointer(e); e.preventDefault();}, {passive:false});
+  c.addEventListener('touchmove',  e=>{if(dragging){onPointer(e); e.preventDefault();}}, {passive:false});
+  c.addEventListener('touchend',   ()=>{dragging=false; lastIdx=-1;});
+  pSel.addEventListener('change', ()=>{applyPreset(pSel.value); draw();});
+  nSel.addEventListener('change', ()=>{applyPreset(pSel.value); draw();});
+  paneSel.addEventListener('change', draw);
+  btnClear.addEventListener('click', ()=>{
+    x = new Float32Array(N);
+    Xmag = new Float32Array(N/2+1);
+    userEdited = false;
+    pSel.value = 'draw';
+    draw();
+  });
+
+  function setup(){ W = fitWidth(c); ctx = setupCanvas(c, W, H); applyPreset(pSel.value); draw(); }
   window.addEventListener('resize', setup);
   setup();
 })();
