@@ -2977,7 +2977,7 @@ const {setupCanvas, fitWidth, fft, playBuffer} = window.MDFT;
       ctx.fillText(f+' Hz', x-16, y1+14);
     }
     for(let db=-80; db<=0; db+=20){
-      const y = y1 + db/80*(y1-y0);
+      const y = y0 - db/80*(y1-y0);
       ctx.strokeStyle='rgba(138,141,154,0.1)';
       ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
       ctx.fillStyle='#8a8d9a'; ctx.fillText(db+' dB', 2, y+4);
@@ -2988,7 +2988,7 @@ const {setupCanvas, fitWidth, fft, playBuffer} = window.MDFT;
       const db = 20*Math.log10(mags[k]/mg + 1e-9);
       const dbC = Math.max(-80, db);
       const x = x0 + k/kMax*(x1-x0);
-      const y = y1 + dbC/80*(y1-y0);
+      const y = y0 - dbC/80*(y1-y0);
       if(k===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
     }
     ctx.stroke();
